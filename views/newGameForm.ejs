@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New game</title>
+</head>
+<body>
+  <form method="post">
+    <input type="text" placeholder="Name" name="name" value="<%= game.name %>">
+    <input type="number" placeholder="Price" name="price"value="<%= game.price %>">
+    <input type="number" placeholder="Rating" name="rating"value="<%= game.rating %>">
+
+    <% for(const error of errors) { %>
+      <p style="color: red;"><%= error %></p>
+    <% } %>
+    <input type="submit" value="New game">
+  </form>
+</body>
+</html>
