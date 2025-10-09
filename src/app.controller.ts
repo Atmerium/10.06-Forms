@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpStatus, Post, Render, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpStatus, NotFoundException, Param, Post, Query, Render, Res } from '@nestjs/common';
 import { AppService } from './app.service';
 import { CreateVideoGameDTO } from './videogame.dto';
 import { VideoGame } from './model';
@@ -10,8 +10,39 @@ export class AppController {
 
   @Get()
   @Render('index')
-  getGames() {
-    return { games: this.appService.getGames() };
+  getGames(@Query('search')  search?: string, @Query('sort') sort?: string ) {
+    let games = this.appService.getGames();
+    if (search) {
+      games = games.filter(vg => vg.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
+    }
+
+    switch(sort){
+      case 'name':
+        games = games.toSorted((a, b) => a.name.localeCompare(b.name));
+        break;
+      case 'price':
+        games = games.toSorted((a, b) => a.price - b.price);
+        break;
+      default:
+        break;
+    }
+    return { games, search, sort };
+  }
+
+  @Get('game/:id')
+  @Render('game')
+  getGame(@Param('id') id: string){
+    const idNum = parseInt(id)
+    if (isNaN(idNum)) {
+      throw new NotFoundException('Ezt benézted');
+    }
+
+    const game = this.appService.getGameById(idNum);
+    if (!game) {
+      throw new NotFoundException('Szar vagy Negro');
+    }
+
+    return game
   }
 
   @Get('newGame')
@@ -66,7 +97,5 @@ export class AppController {
       });
       
     }
-
-    
   }
 }

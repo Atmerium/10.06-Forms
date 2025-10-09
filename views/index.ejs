@@ -6,6 +6,18 @@
   <title>List of Games</title>
 </head>
 <body>
+  <form action="">
+    <label>
+      Search: 
+      <input type="text" name="search" value="<%= search %>">
+      <select name="sort">
+        <option value=""  <%= sort === '' ? 'selected' : '' %>>Unsorted</option>
+        <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Name</option>
+        <option value="price" <%= sort === 'price' ? 'selected' : '' %>>Price</option>
+      </select>
+      <input type="submit" value="Search">
+    </label>
+  </form>
   <table>
     <thead>
       <th>Game tilte</th>
@@ -15,7 +27,7 @@
     <tbody>
       <% for( const game of games) {%>
         <tr>
-          <td><%= game.name %></td>
+          <td><a href="/game/<%= game.id %>"><%= game.name %></a></td>
           <td><%= game.price %></td>
           <td><%= game.rating %></td>
         </tr>
