@@ -1,11 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New game</title>
-</head>
-<body>
+<%- include('header') %>
   <form method="post">
     <input type="text" placeholder="Name" name="name" value="<%= game.name %>">
     <input type="number" placeholder="Price" name="price"value="<%= game.price %>">
@@ -16,5 +9,4 @@
     <% } %>
     <input type="submit" value="New game">
   </form>
-</body>
-</html>
+<%- include('footer') %>
