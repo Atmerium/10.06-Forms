@@ -1,4 +1,4 @@
-<%- include('header') %>
+<%- include('header', {title: name}) %>
   <h1><%= name %></h1>
   <p>Price: <%= price %></p>
   <p>Rating: <%= '⭐⭐⭐⭐⭐'.substring(5-rating) %></p>
